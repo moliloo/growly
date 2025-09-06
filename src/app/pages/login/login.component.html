@@ -1,0 +1,55 @@
+<div class="login-component">
+  <div class="login-container">
+    <h1 class="title">Growly</h1>
+    <div class="login-options">
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="onSubmit()"
+        class="login-section"
+      >
+        <div class="input">
+          <label for="username">Username</label>
+          <input
+            pInputText
+            id="username"
+            type="text"
+            formControlName="username"
+            [invalid]="isInvalid('username')"
+          />
+          @if (isInvalid('username')) {
+          <p-message severity="error" size="small" variant="simple">
+            Username is required.
+          </p-message>
+          }
+        </div>
+        <div class="input">
+          <label for="password">Password</label>
+          <input
+            pInputText
+            id="password"
+            type="password"
+            formControlName="password"
+            [invalid]="isInvalid('password')"
+          />
+          @if (isInvalid('password')) {
+          <p-message severity="error" size="small" variant="simple"
+            >Username is required.</p-message
+          >
+          }
+        </div>
+        <p-button
+          label="Login"
+          icon="pi pi-user"
+          [loading]="formSubmitted && !invalidLogin"
+          type="submit"
+        />
+      </form>
+      <p-divider layout="vertical" class="!hidden md:!flex"
+        ><b>OR</b></p-divider
+      >
+      <div class="sing-up-section">
+        <p-button label="Sign Up" icon="pi pi-user-plus" />
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+.login-component {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100dvh;
+  margin: auto;
+
+  .login-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 30dvh;
+    margin: auto;
+
+    .login-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+
+      .input {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  }
+}
